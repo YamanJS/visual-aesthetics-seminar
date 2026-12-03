@@ -1,0 +1,1 @@
+"""Visual Aesthetics Seminar package."""
