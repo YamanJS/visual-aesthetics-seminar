@@ -1,0 +1,149 @@
+{
+  "dataset_stats": {
+    "train_samples": 17,
+    "test_samples": 4,
+    "feature_count": 28
+  },
+  "regression_results": {
+    "Ridge": {
+      "Pearson_r": 0.6086,
+      "Spearman_rho": 0.8,
+      "RMSE": 1.1074,
+      "MAE": 1.0618,
+      "R2": 0.2133
+    },
+    "SVR (RBF)": {
+      "Pearson_r": -0.2441,
+      "Spearman_rho": -0.4,
+      "RMSE": 1.2982,
+      "MAE": 0.9884,
+      "R2": -0.081
+    },
+    "Random Forest": {
+      "Pearson_r": 0.788,
+      "Spearman_rho": 1.0,
+      "RMSE": 1.0521,
+      "MAE": 1.0356,
+      "R2": 0.2899
+    },
+    "LightGBM": {
+      "Pearson_r": 0.0,
+      "Spearman_rho": 0.0,
+      "RMSE": 1.2521,
+      "MAE": 1.0066,
+      "R2": -0.0057
+    }
+  },
+  "classification_results": {
+    "Logistic Regression": {
+      "Accuracy": 0.75,
+      "ROC_AUC": 0.6667,
+      "F1": 0.6667,
+      "Precision": 0.5,
+      "Recall": 1.0
+    },
+    "SVC (RBF)": {
+      "Accuracy": 0.75,
+      "ROC_AUC": 0.6667,
+      "F1": 0.0,
+      "Precision": 0.0,
+      "Recall": 0.0
+    },
+    "Random Forest": {
+      "Accuracy": 0.75,
+      "ROC_AUC": 1.0,
+      "F1": 0.6667,
+      "Precision": 0.5,
+      "Recall": 1.0
+    },
+    "LightGBM": {
+      "Accuracy": 0.75,
+      "ROC_AUC": 0.5,
+      "F1": 0.0,
+      "Precision": 0.0,
+      "Recall": 0.0
+    }
+  },
+  "top_correlations": [
+    {
+      "feature": "color_entropy",
+      "spearman_rho": 0.46813725490196084,
+      "spearman_p": 0.0580719248958362,
+      "pearson_r": 0.4254464079320319,
+      "pearson_p": 0.08865171538432641,
+      "abs_spearman": 0.46813725490196084
+    },
+    {
+      "feature": "color_harmony_score",
+      "spearman_rho": -0.44117647058823534,
+      "spearman_p": 0.07627668292313648,
+      "pearson_r": -0.5202329323378989,
+      "pearson_p": 0.032292222972834767,
+      "abs_spearman": 0.44117647058823534
+    },
+    {
+      "feature": "color_saturation_mean",
+      "spearman_rho": -0.36764705882352944,
+      "spearman_p": 0.14655429178401486,
+      "pearson_r": -0.252108683970279,
+      "pearson_p": 0.32897268021443243,
+      "abs_spearman": 0.36764705882352944
+    },
+    {
+      "feature": "color_saturation_std",
+      "spearman_rho": -0.3651960784313726,
+      "spearman_p": 0.14947236965165753,
+      "pearson_r": -0.2958739121338785,
+      "pearson_p": 0.248890941468019,
+      "abs_spearman": 0.3651960784313726
+    },
+    {
+      "feature": "sharpness_dof_ratio",
+      "spearman_rho": -0.35539215686274517,
+      "spearman_p": 0.16154091235760826,
+      "pearson_r": -0.020345647216912788,
+      "pearson_p": 0.9382218536014354,
+      "abs_spearman": 0.35539215686274517
+    },
+    {
+      "feature": "texture_glcm_dissimilarity",
+      "spearman_rho": -0.22794117647058826,
+      "spearman_p": 0.37891058826948376,
+      "pearson_r": -0.0533287560715098,
+      "pearson_p": 0.8389196838918795,
+      "abs_spearman": 0.22794117647058826
+    },
+    {
+      "feature": "weber_contrast",
+      "spearman_rho": -0.19117647058823534,
+      "spearman_p": 0.46232612062451384,
+      "pearson_r": 0.031026488500207845,
+      "pearson_p": 0.9059020669321789,
+      "abs_spearman": 0.19117647058823534
+    },
+    {
+      "feature": "texture_glcm_homogeneity",
+      "spearman_rho": 0.18137254901960786,
+      "spearman_p": 0.4860097755199285,
+      "pearson_r": -0.08875357874811388,
+      "pearson_p": 0.7348084781141456,
+      "abs_spearman": 0.18137254901960786
+    },
+    {
+      "feature": "symmetry_horizontal",
+      "spearman_rho": -0.1545064668090543,
+      "spearman_p": 0.5537859917863479,
+      "pearson_r": -0.16001658129702478,
+      "pearson_p": 0.5395556178152232,
+      "abs_spearman": 0.1545064668090543
+    },
+    {
+      "feature": "visual_balance_x",
+      "spearman_rho": 0.14101780700826386,
+      "spearman_p": 0.5892976739909461,
+      "pearson_r": 0.13957740837012217,
+      "pearson_p": 0.5931446224008186,
+      "abs_spearman": 0.14101780700826386
+    }
+  ]
+}

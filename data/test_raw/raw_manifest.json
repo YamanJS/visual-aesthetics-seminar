@@ -1,0 +1,220 @@
+[
+  {
+    "image_id": "dummy_0001",
+    "image_path": "test_raw/images/dummy_0001.jpg",
+    "votes": [
+      0,
+      1,
+      5,
+      27,
+      37,
+      42,
+      28,
+      3,
+      1,
+      0
+    ],
+    "total_votes": 144,
+    "semantic_tags": [
+      "Landscape",
+      "Mountains"
+    ]
+  },
+  {
+    "image_id": "dummy_0002",
+    "image_path": "test_raw/images/dummy_0002.jpg",
+    "votes": [
+      9,
+      22,
+      43,
+      45,
+      32,
+      4,
+      3,
+      0,
+      0,
+      0
+    ],
+    "total_votes": 158,
+    "semantic_tags": [
+      "Flora",
+      "Flowers",
+      "Macro"
+    ]
+  },
+  {
+    "image_id": "dummy_0003",
+    "image_path": "test_raw/images/dummy_0003.jpg",
+    "votes": [
+      8,
+      20,
+      29,
+      25,
+      25,
+      6,
+      0,
+      0,
+      0,
+      0
+    ],
+    "total_votes": 113,
+    "semantic_tags": [
+      "Fauna",
+      "Wildlife",
+      "Animals"
+    ]
+  },
+  {
+    "image_id": "dummy_0004",
+    "image_path": "test_raw/images/dummy_0004.jpg",
+    "votes": [
+      0,
+      0,
+      0,
+      0,
+      16,
+      50,
+      56,
+      44,
+      20,
+      7
+    ],
+    "total_votes": 193,
+    "semantic_tags": [
+      "Sunset",
+      "Sky",
+      "Seascapes"
+    ]
+  },
+  {
+    "image_id": "dummy_0005",
+    "image_path": "test_raw/images/dummy_0005.jpg",
+    "votes": [
+      0,
+      0,
+      0,
+      1,
+      8,
+      18,
+      28,
+      17,
+      9,
+      0
+    ],
+    "total_votes": 81,
+    "semantic_tags": [
+      "Nature",
+      "Forest",
+      "Trees"
+    ]
+  },
+  {
+    "image_id": "dummy_0006",
+    "image_path": "test_raw/images/dummy_0006.jpg",
+    "votes": [
+      1,
+      11,
+      20,
+      23,
+      21,
+      7,
+      1,
+      0,
+      0,
+      0
+    ],
+    "total_votes": 84,
+    "semantic_tags": [
+      "Landscape",
+      "Mountains"
+    ]
+  },
+  {
+    "image_id": "dummy_0007",
+    "image_path": "test_raw/images/dummy_0007.jpg",
+    "votes": [
+      0,
+      0,
+      1,
+      2,
+      7,
+      26,
+      44,
+      29,
+      23,
+      8
+    ],
+    "total_votes": 140,
+    "semantic_tags": [
+      "Flora",
+      "Flowers",
+      "Macro"
+    ]
+  },
+  {
+    "image_id": "dummy_0008",
+    "image_path": "test_raw/images/dummy_0008.jpg",
+    "votes": [
+      3,
+      13,
+      18,
+      49,
+      58,
+      37,
+      8,
+      4,
+      0,
+      0
+    ],
+    "total_votes": 190,
+    "semantic_tags": [
+      "Fauna",
+      "Wildlife",
+      "Animals"
+    ]
+  },
+  {
+    "image_id": "dummy_0009",
+    "image_path": "test_raw/images/dummy_0009.jpg",
+    "votes": [
+      1,
+      19,
+      24,
+      48,
+      35,
+      18,
+      5,
+      0,
+      0,
+      0
+    ],
+    "total_votes": 150,
+    "semantic_tags": [
+      "Sunset",
+      "Sky",
+      "Seascapes"
+    ]
+  },
+  {
+    "image_id": "dummy_0010",
+    "image_path": "test_raw/images/dummy_0010.jpg",
+    "votes": [
+      2,
+      3,
+      19,
+      46,
+      61,
+      38,
+      12,
+      3,
+      1,
+      0
+    ],
+    "total_votes": 185,
+    "semantic_tags": [
+      "Nature",
+      "Forest",
+      "Trees"
+    ]
+  }
+]
