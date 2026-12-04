@@ -10,9 +10,11 @@ Optimized for:
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 from pathlib import Path
+from typing import Optional
 
 # Ensure project root is in sys.path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent.parent
@@ -21,6 +23,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 import numpy as np
 from scipy.stats import pearsonr, spearmanr
+from sklearn.metrics import accuracy_score, mean_absolute_error, mean_squared_error, r2_score, roc_auc_score
 
 logger = logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -38,8 +41,10 @@ except ImportError:
 def train_model(
     train_parquet: str | Path,
     val_parquet: str | Path,
+    test_parquet: Optional[str | Path] = None,
     output_checkpoint_dir: str | Path = "data/checkpoints",
-    epochs: int = 15,
+    output_metrics_json: Optional[str | Path] = "data/processed/deep_benchmark_results.json",
+    epochs: int = 10,
     batch_size: int = 32,
     lr: float = 1e-4,
     architecture: str = "resnet50",
@@ -75,8 +80,10 @@ def train_model(
     train_ds = NatureAestheticsDataset(train_parquet, transform=train_transform, target_type=target_type)
     val_ds = NatureAestheticsDataset(val_parquet, transform=val_transform, target_type=target_type)
 
-    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=2, pin_memory=True)
-    val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=2)
+    use_cuda = device.type == "cuda"
+    workers = 2 if use_cuda else 0
+    train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, num_workers=workers, pin_memory=use_cuda)
+    val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=use_cuda)
 
     logger.info(f"Loaded {len(train_ds)} train samples, {len(val_ds)} val samples.")
 
@@ -163,12 +170,73 @@ def train_model(
             )
             logger.info(f" Saved new best model checkpoint to {best_ckpt_path}")
 
+    # Optional final Test-set evaluation using best checkpoint
+    if test_parquet and Path(test_parquet).exists() and best_ckpt_path.exists():
+        logger.info(f"Evaluating best checkpoint on test split: {test_parquet}")
+        ckpt = torch.load(best_ckpt_path, map_location=device, weights_only=False)
+        model.load_state_dict(ckpt["model_state_dict"])
+        model.eval()
+
+        test_ds = NatureAestheticsDataset(test_parquet, transform=val_transform, target_type=target_type)
+        test_loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False, num_workers=workers, pin_memory=use_cuda)
+
+        test_preds, test_trues = [], []
+        with torch.no_grad():
+            for images, targets in test_loader:
+                images = images.to(device)
+                _, scores = model(images)
+                test_preds.extend(scores.cpu().numpy().tolist())
+                if mode == "distribution":
+                    ratings = np.arange(1, 11)
+                    test_trues.extend([float(np.sum(p * ratings)) for p in targets.cpu().numpy()])
+                else:
+                    test_trues.extend(targets.cpu().numpy().tolist())
+
+        y_true = np.array(test_trues, dtype=np.float32)
+        y_pred = np.array(test_preds, dtype=np.float32)
+        t_r, _ = pearsonr(y_true, y_pred) if np.std(y_pred) > 1e-6 else (0.0, 1.0)
+        t_rho, _ = spearmanr(y_true, y_pred) if np.std(y_pred) > 1e-6 else (0.0, 1.0)
+        t_rmse = float(np.sqrt(mean_squared_error(y_true, y_pred)))
+        t_mae = float(mean_absolute_error(y_true, y_pred))
+        t_r2 = float(r2_score(y_true, y_pred))
+
+        y_true_bin = (y_true >= 5.0).astype(int)
+        y_pred_bin = (y_pred >= 5.0).astype(int)
+        t_acc = float(accuracy_score(y_true_bin, y_pred_bin))
+        t_auc = float(roc_auc_score(y_true_bin, y_pred)) if len(np.unique(y_true_bin)) > 1 else 0.5
+
+        deep_metrics = {
+            "model": f"{architecture}_{mode}",
+            "best_epoch": int(ckpt["epoch"]),
+            "test_samples": len(test_ds),
+            "regression_results": {
+                "Pearson_r": round(float(t_r), 4),
+                "Spearman_rho": round(float(t_rho), 4),
+                "RMSE": round(t_rmse, 4),
+                "MAE": round(t_mae, 4),
+                "R2": round(t_r2, 4),
+            },
+            "classification_results": {
+                "Accuracy": round(t_acc, 4),
+                "ROC_AUC": round(t_auc, 4),
+            },
+        }
+        logger.info(f"[TEST {architecture}] Pearson r={t_r:.4f}, Spearman rho={t_rho:.4f}, RMSE={t_rmse:.4f}, Acc={t_acc:.4f}, AUC={t_auc:.4f}")
+
+        if output_metrics_json:
+            out_j = Path(output_metrics_json)
+            out_j.parent.mkdir(parents=True, exist_ok=True)
+            out_j.write_text(json.dumps(deep_metrics, indent=2), encoding="utf-8")
+            logger.info(f"Saved deep benchmark metrics to {out_j}")
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Aesthetic ResNet model.")
     parser.add_argument("--train-parquet", type=str, default="data/processed/train.parquet")
     parser.add_argument("--val-parquet", type=str, default="data/processed/val.parquet")
+    parser.add_argument("--test-parquet", type=str, default=None)
     parser.add_argument("--output-dir", type=str, default="data/checkpoints")
+    parser.add_argument("--output-json", type=str, default="data/processed/deep_benchmark_results.json")
     parser.add_argument("--epochs", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=1e-4)
@@ -179,7 +247,9 @@ def main() -> None:
     train_model(
         train_parquet=args.train_parquet,
         val_parquet=args.val_parquet,
+        test_parquet=args.test_parquet,
         output_checkpoint_dir=args.output_dir,
+        output_metrics_json=args.output_json,
         epochs=args.epochs,
         batch_size=args.batch_size,
         lr=args.lr,
